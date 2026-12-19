@@ -38,8 +38,6 @@ const finalSchema = schema ?? ORG_SCHEMA;
   {noIndex && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={canonical} />
 
-  <link rel="preload" href="/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content={fullTitle} />
@@ -48,7 +46,10 @@ const finalSchema = schema ?? ORG_SCHEMA;
   <meta property="og:locale" content="de_DE" />
   <meta property="og:site_name" content={SITE.name} />
 
+  <link rel="preload" href="/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#14110f" />
 
   <script type="application/ld+json" set:html={JSON.stringify(finalSchema)} />
 </head>
@@ -59,6 +60,20 @@ const finalSchema = schema ?? ORG_SCHEMA;
   </main>
   <Footer />
   <WhatsAppPill />
-<script is:inline>document.addEventListener('DOMContentLoaded',function(){var l=document.querySelectorAll('a[data-mb]');for(var i=0;i<l.length;i++){try{l[i].href=atob(l[i].getAttribute('data-mb'));}catch(e){}}});</script>
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+    requestAnimationFrame(function () { document.documentElement.classList.add('is-ready'); });
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); }
+    else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (e) { io.observe(e); });
+    }
+    var l = document.querySelectorAll('a[data-mb]');
+    for (var i = 0; i < l.length; i++) { try { l[i].href = atob(l[i].getAttribute('data-mb')); } catch (e) {} }
+  });
+</script>
 </body>
 </html>
