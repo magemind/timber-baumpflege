@@ -258,9 +258,11 @@
   .ab-section:not(.is-sticky) .crown { transform: scale(0.84); }
 
   /* Angereicherter Zustand: pro Scroll-Schritt andere Szenen-Elemente */
+  .ab-section.is-sticky { position: relative; z-index: 1; }
   .ab-section.is-sticky .ab-sticky {
     position: sticky; top: 74px; height: calc(100svh - 74px);
-    display: flex; align-items: center;
+    display: flex; align-items: safe center; padding-block: 1.5rem;
+    background: var(--color-forst-dark);
   }
   .ab-section.is-sticky .ab-step { opacity: 0.3; }
   .ab-section.is-sticky .ab-step.is-active { opacity: 1; }
