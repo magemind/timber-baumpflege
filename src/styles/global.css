@@ -276,6 +276,36 @@
   .ab-section.is-enhanced.is-pruned .s-stray { opacity: 0; }
   .ab-section.is-enhanced.is-pruned .crown { transform: scale(0.88); }
 
+  /* Baumfällung-Szene: Baum wird Stück für Stück abgetragen */
+  .fell-section:not(.is-enhanced) .f-crown,
+  .fell-section:not(.is-enhanced) .f-upper,
+  .fell-section:not(.is-enhanced) .f-mid,
+  .fell-section:not(.is-enhanced) .f-rig,
+  .fell-section:not(.is-enhanced) .f-cordon { opacity: 1; }
+
+  .fell-section.is-enhanced[data-step="0"] .f-crown,
+  .fell-section.is-enhanced[data-step="0"] .f-upper,
+  .fell-section.is-enhanced[data-step="0"] .f-mid,
+  .fell-section.is-enhanced[data-step="0"] .f-rig,
+  .fell-section.is-enhanced[data-step="0"] .f-cordon { opacity: 1; }
+
+  .fell-section.is-enhanced[data-step="1"] .f-upper,
+  .fell-section.is-enhanced[data-step="1"] .f-mid,
+  .fell-section.is-enhanced[data-step="1"] .f-rig,
+  .fell-section.is-enhanced[data-step="1"] .f-cordon,
+  .fell-section.is-enhanced[data-step="1"] .f-climber-hi,
+  .fell-section.is-enhanced[data-step="1"] .f-cut-upper,
+  .fell-section.is-enhanced[data-step="1"] .f-chunk-crown { opacity: 1; }
+
+  .fell-section.is-enhanced[data-step="2"] .f-mid,
+  .fell-section.is-enhanced[data-step="2"] .f-rig,
+  .fell-section.is-enhanced[data-step="2"] .f-cordon,
+  .fell-section.is-enhanced[data-step="2"] .f-climber-lo,
+  .fell-section.is-enhanced[data-step="2"] .f-cut-mid,
+  .fell-section.is-enhanced[data-step="2"] .f-chunk-log { opacity: 1; }
+
+  .fell-section.is-enhanced[data-step="3"] .f-clean { opacity: 1; }
+
   .prose { font-size: var(--text-body-lg); line-height: 1.75; color: var(--color-tinte); }
   .prose h2 { margin-top: 3rem; margin-bottom: 1rem; font-size: 2rem; }
   .prose h3 { margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.45rem; }

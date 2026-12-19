@@ -9,6 +9,12 @@ const ETAPPEN = [
   { tag: 'Genehmigung', t: 'Regionale Genehmigung', d: 'je nach Kommune (Norderstedt, Kaltenkirchen, Bad Segeberg, Quickborn …) unterschiedliche Schwellen. Wir kennen die zuständigen Behörden.' },
   { tag: 'Ausführung', t: 'Ausführung nach ZTV-Baumpflege', d: 'Kletter- oder Krantechnik, versichert. Grundstück wird übergeben, nicht verlassen.' },
 ];
+const FAELLUNG = [
+  { tag: 'Sicherung', t: 'Rückschnitt & Sicherung', d: 'Seile, Abseilpunkte und Fallbereich werden gesichert. Nichts fällt unkontrolliert — auch nicht zwischen Haus und Nachbarbaum.' },
+  { tag: 'Krone', t: 'Krone in Stücken abtragen', d: 'Ast für Ast, Stück für Stück. Jedes Teil wird kontrolliert am Seil abgelassen, nicht geworfen.' },
+  { tag: 'Stamm', t: 'Stamm stückweise ablassen', d: 'Der Stamm wird in Segmenten abgetragen und sauber zu Boden gebracht — ohne Schaden an Beeten, Wegen oder Zaun.' },
+  { tag: 'Besenrein', t: 'Stubben & Entsorgung', d: 'Auf Wunsch Stubbenfräsung, Vollentsorgung des Schnittguts, Fläche wird besenrein übergeben.' },
+];
 ---
 
 <BaseLayout title="Startseite" description={SITE.description}>
@@ -269,6 +275,156 @@ const ETAPPEN = [
         Baumfällung ist der letzte Schritt, nicht der erste. Wo ein Baum durch Kronenpflege, Sicherungsschnitt oder ein Kronensicherungssystem gerettet werden kann, retten wir ihn. Ein Altbaum ersetzt sich nicht in einem Menschenleben. Wenn gefällt werden muss, dann sauber, versichert, mit Vollentsorgung. Sonst nicht.
       </p>
       <p class="mt-6 text-body text-rauch em-serif">— TIMBER</p>
+    </div>
+  </section>
+
+  <!-- BAUMFÄLLUNG (Scroll-Animation) -->
+  <section id="faellung" class="ab-section fell-section bg-forst-dark text-birke border-t border-birke/10" data-step="0">
+    <div class="container-site py-16 lg:py-24">
+      <div class="reveal max-w-2xl mb-10 lg:mb-14">
+        <span class="eyebrow">Wenn Fällung nötig ist</span>
+        <h2 class="mt-4 text-birke text-[2.1rem] lg:text-[2.6rem] leading-[1.05]">Dann kontrolliert — <span class="em-serif">in Stücken</span>, zwischen Haus und Nachbar.</h2>
+        <p class="mt-5 text-birke/70 max-w-xl leading-relaxed">Fällen ist für uns der letzte Schritt. Muss es sein, tragen wir den Baum gesichert von oben nach unten ab — kein Werfen, kein Risiko fürs Umfeld.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-x-16 gap-y-8 items-start">
+        <!-- Schritte (scrollen vorbei) -->
+        <ol class="order-2 lg:order-1 flex flex-col">
+          {FAELLUNG.map((e, i) => (
+            <li class={`ab-step flex gap-4 py-6 lg:min-h-[70vh] lg:py-0 lg:items-center ${i === 0 ? 'is-active' : ''}`}>
+              <span class="ab-num font-display font-extrabold text-[2rem] leading-none pt-1 w-[2.6rem] shrink-0">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <span class="text-caption font-extrabold uppercase tracking-[0.18em] text-rope">{e.tag}</span>
+                <h3 class="mt-0.5 text-[1.3rem] text-birke">{e.t}</h3>
+                <p class="mt-2 text-body-sm text-birke/70 leading-relaxed">{e.d}</p>
+              </div>
+            </li>
+          ))}
+          <li class="pt-4 pb-2">
+            <a href={waLink()} class="btn-messing" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_ICON}/></svg> Fäll-Situation per WhatsApp schicken</a>
+          </li>
+        </ol>
+
+        <!-- Sticky-Illustration -->
+        <div class="self-start lg:sticky lg:top-[96px] order-1 lg:order-2">
+          <div class="ab-figure relative aspect-[4/5] w-full max-w-[440px] mx-auto rounded-[12px] border border-birke/10 bg-forst-light overflow-hidden">
+            <svg class="ab-scene" viewBox="0 0 480 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schematische Darstellung einer kontrollierten Fällung in Stücken: gesichert, Krone und Stamm werden am Seil abgelassen, am Ende Stubben und besenreine Fläche.">
+              <defs>
+                <linearGradient id="fTrunk" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#6b4a37"/><stop offset="1" stop-color="#402d21"/>
+                </linearGradient>
+                <linearGradient id="fCrown" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#58804e"/><stop offset="1" stop-color="#31502e"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Hilfslinien -->
+              <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+                <line x1="0" y1="140" x2="480" y2="140"/>
+                <line x1="0" y1="250" x2="480" y2="250"/>
+                <line x1="0" y1="360" x2="480" y2="360"/>
+                <line x1="0" y1="440" x2="480" y2="440"/>
+              </g>
+
+              <!-- Boden -->
+              <rect x="0" y="500" width="480" height="60" fill="#0c0a08"/>
+              <line x1="0" y1="500" x2="480" y2="500" stroke="#f2c230" stroke-opacity="0.22" stroke-width="2"/>
+
+              <!-- Nachbarbaum (Kontext, links) -->
+              <g opacity="0.72">
+                <rect x="58" y="402" width="9" height="98" fill="#402d21"/>
+                <circle cx="63" cy="392" r="34" fill="url(#fCrown)"/>
+                <circle cx="40" cy="408" r="22" fill="url(#fCrown)"/>
+                <circle cx="86" cy="408" r="24" fill="url(#fCrown)"/>
+              </g>
+
+              <!-- Haus (Kontext, rechts) -->
+              <g>
+                <rect x="372" y="432" width="88" height="68" fill="#1d1916" stroke="#6c6359" stroke-width="1.5"/>
+                <path d="M364 432 L416 398 L468 432 Z" fill="#5c4033"/>
+                <rect x="388" y="452" width="20" height="20" fill="#f2c230" fill-opacity="0.5"/>
+                <rect x="426" y="462" width="18" height="38" fill="#402d21"/>
+              </g>
+
+              <!-- Stubben (immer) -->
+              <path d="M186 500 L190 470 L212 470 L216 500 Z" fill="url(#fTrunk)"/>
+              <ellipse cx="201" cy="470" rx="13" ry="4.5" fill="#c49a5e"/>
+              <ellipse cx="201" cy="470" rx="8" ry="2.6" fill="none" stroke="#8b6b54" stroke-width="1.2"/>
+
+              <!-- Fallbereich / Absperrung (Schritte 1–3) -->
+              <g class="scene-extra f-cordon">
+                <path d="M108 498 Q201 470 300 498" fill="none" stroke="#f2c230" stroke-width="2" stroke-dasharray="7 7" opacity="0.7"/>
+                <path d="M102 500 L112 476 L122 500 Z" fill="#ff5a1f"/>
+                <path d="M292 500 L302 476 L312 500 Z" fill="#ff5a1f"/>
+              </g>
+
+              <!-- Stamm-Segmente -->
+              <path class="scene-extra f-mid" d="M189 472 L192 362 L210 362 L213 472 Z" fill="url(#fTrunk)"/>
+              <path class="scene-extra f-upper" d="M192 364 L195 256 L208 256 L211 364 Z" fill="url(#fTrunk)"/>
+
+              <!-- Krone (Schritt 1 / statisch) -->
+              <g class="scene-extra f-crown">
+                <circle cx="200" cy="196" r="56" fill="url(#fCrown)"/>
+                <circle cx="158" cy="214" r="36" fill="url(#fCrown)"/>
+                <circle cx="242" cy="210" r="40" fill="url(#fCrown)"/>
+                <circle cx="200" cy="150" r="44" fill="url(#fCrown)"/>
+              </g>
+
+              <!-- Rigging: Anker + Seil + Ablassgerät (Schritte 1–3) -->
+              <g class="scene-extra f-rig">
+                <circle cx="206" cy="184" r="6" fill="none" stroke="#f2c230" stroke-width="3"/>
+                <line x1="206" y1="190" x2="206" y2="450" stroke="#f2c230" stroke-width="2.2"/>
+                <rect x="199" y="448" width="15" height="11" rx="2" fill="#ff5a1f"/>
+              </g>
+
+              <!-- Frischer Schnitt oben (Schritt 2) -->
+              <ellipse class="scene-extra f-cut-upper" cx="201" cy="256" rx="9" ry="3" fill="none" stroke="#f2c230" stroke-width="2" stroke-dasharray="3 3"/>
+              <!-- Frischer Schnitt Mitte (Schritt 3) -->
+              <ellipse class="scene-extra f-cut-mid" cx="201" cy="362" rx="11" ry="3.4" fill="none" stroke="#f2c230" stroke-width="2" stroke-dasharray="3 3"/>
+
+              <!-- Kletterer hoch (Schritt 2) -->
+              <g class="scene-extra f-climber-hi">
+                <circle cx="214" cy="300" r="8" fill="#ff5a1f"/>
+                <rect x="208" y="307" width="12" height="22" rx="5" fill="#ff5a1f"/>
+                <line x1="214" y1="329" x2="208" y2="346" stroke="#ff5a1f" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="214" y1="329" x2="221" y2="346" stroke="#ff5a1f" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+              <!-- Kletterer tief (Schritt 3) -->
+              <g class="scene-extra f-climber-lo">
+                <circle cx="214" cy="402" r="8" fill="#ff5a1f"/>
+                <rect x="208" y="409" width="12" height="22" rx="5" fill="#ff5a1f"/>
+                <line x1="214" y1="431" x2="208" y2="448" stroke="#ff5a1f" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="214" y1="431" x2="221" y2="448" stroke="#ff5a1f" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Kronen-Stück am Seil (Schritt 2) -->
+              <g class="scene-extra f-chunk-crown">
+                <line x1="206" y1="190" x2="258" y2="356" stroke="#f2c230" stroke-width="2.2"/>
+                <circle cx="258" cy="372" r="22" fill="url(#fCrown)"/>
+                <rect x="250" y="368" width="16" height="10" rx="3" fill="#402d21"/>
+              </g>
+              <!-- Stamm-Stück am Seil (Schritt 3) -->
+              <g class="scene-extra f-chunk-log">
+                <line x1="206" y1="190" x2="260" y2="388" stroke="#f2c230" stroke-width="2.2"/>
+                <rect x="246" y="388" width="30" height="20" rx="5" fill="url(#fTrunk)"/>
+                <ellipse cx="276" cy="398" rx="5" ry="10" fill="#c49a5e"/>
+              </g>
+
+              <!-- Besenrein / fertig (Schritt 4) -->
+              <g class="scene-extra f-clean">
+                <path d="M150 492 q20 -8 40 0" fill="none" stroke="#6c6359" stroke-width="2" opacity="0.6"/>
+                <path d="M240 492 q20 -8 40 0" fill="none" stroke="#6c6359" stroke-width="2" opacity="0.6"/>
+                <circle cx="300" cy="474" r="19" fill="#f2c230"/>
+                <path d="M291 474 l6 7 l13 -15" stroke="#0c0a08" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <span class="absolute left-4 bottom-3 text-[0.6rem] tracking-[0.22em] uppercase text-birke/35 font-extrabold">Schematische Darstellung</span>
+          </div>
+          <div class="ab-progress hidden lg:block mt-5 h-[3px] w-full max-w-[440px] mx-auto bg-birke/15 rounded-full overflow-hidden">
+            <div class="ab-progress-fill h-full bg-messing"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
