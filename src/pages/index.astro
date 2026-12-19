@@ -75,21 +75,25 @@ const ETAPPEN = [
     </div>
   </section>
 
-  <!-- VIER ETAPPEN (Scroll-Animation) -->
+  <!-- VIER ETAPPEN (Scroll-Animation: Baumpflege) -->
   <section id="ablauf" class="ab-section bg-forst-dark text-birke" data-step="0">
-    <div class="ab-sticky">
-      <div class="container-site w-full grid gap-10 lg:gap-16 lg:grid-cols-2 lg:items-center py-16 lg:py-0">
+    <div class="container-site py-16 lg:py-24">
+      <div class="reveal max-w-2xl mb-10 lg:mb-14">
+        <span class="eyebrow">Vier Etappen</span>
+        <h2 class="mt-4 text-birke text-[2.1rem] lg:text-[2.6rem] leading-[1.05]">Vom Erstkontakt bis zur <span class="em-serif">besenreinen</span> Fläche.</h2>
+      </div>
 
-        <!-- Animierte Szene -->
-        <div class="relative order-1">
-          <div class="relative aspect-[4/5] max-h-[68vh] mx-auto w-full max-w-[460px] rounded-[12px] border border-birke/10 bg-forst-light overflow-hidden">
-            <svg class="ab-scene" viewBox="0 0 480 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schematische Darstellung des TIMBER-Ablaufs: Foto, Kletterer am Seil, Genehmigung, saubere Ausführung.">
+      <div class="grid lg:grid-cols-2 gap-x-16 gap-y-8 items-start">
+        <!-- Sticky-Illustration -->
+        <div class="self-start lg:sticky lg:top-[96px] order-1">
+          <div class="ab-figure relative aspect-[4/5] w-full max-w-[440px] mx-auto rounded-[12px] border border-birke/10 bg-forst-light overflow-hidden">
+            <svg class="ab-scene" viewBox="0 0 480 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schematische Darstellung: Baum wird per Foto begutachtet, fachlich eingeordnet, genehmigt, fachgerecht eingekürzt und gepflegt zurückgelassen.">
               <defs>
                 <linearGradient id="abTrunk" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#6b4a37"/><stop offset="1" stop-color="#432f22"/>
+                  <stop offset="0" stop-color="#6b4a37"/><stop offset="1" stop-color="#402d21"/>
                 </linearGradient>
                 <linearGradient id="abCrown" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#52784a"/><stop offset="1" stop-color="#32502f"/>
+                  <stop offset="0" stop-color="#58804e"/><stop offset="1" stop-color="#31502e"/>
                 </linearGradient>
               </defs>
 
@@ -105,86 +109,104 @@ const ETAPPEN = [
               <rect x="0" y="500" width="480" height="60" fill="#0c0a08"/>
               <line x1="0" y1="500" x2="480" y2="500" stroke="#f2c230" stroke-opacity="0.22" stroke-width="2"/>
 
-              <!-- Krone -->
+              <!-- Lichtraumprofil (Weg rechts + Grenze) -->
+              <g class="scene-extra s-profile">
+                <rect x="332" y="500" width="148" height="9" fill="#6c6359" opacity="0.35"/>
+                <line x1="332" y1="288" x2="332" y2="500" stroke="#f2c230" stroke-width="2" stroke-dasharray="6 7" opacity="0.6"/>
+                <path d="M332 288 l14 0" stroke="#f2c230" stroke-width="2" opacity="0.6"/>
+                <text x="348" y="402" fill="#f2c230" fill-opacity="0.55" font-size="12" font-family="Archivo, sans-serif" font-weight="800" letter-spacing="2" transform="rotate(90 348 402)">LICHTRAUM</text>
+              </g>
+
+              <!-- Scaffold-Äste (bleiben erhalten) -->
+              <g fill="none" stroke="url(#abTrunk)" stroke-width="11" stroke-linecap="round">
+                <path d="M205 272 C 175 252, 150 230, 120 198"/>
+                <path d="M208 252 C 240 234, 262 214, 288 196"/>
+                <path d="M206 300 C 192 294, 178 290, 160 288"/>
+              </g>
+
+              <!-- Krone (gepflegt; skaliert bei Pflege) -->
               <g class="crown">
-                <circle cx="172" cy="150" r="96" fill="url(#abCrown)"/>
-                <circle cx="108" cy="186" r="56" fill="url(#abCrown)"/>
-                <circle cx="236" cy="178" r="60" fill="url(#abCrown)"/>
-                <circle cx="176" cy="98" r="52" fill="url(#abCrown)"/>
+                <circle cx="205" cy="150" r="72" fill="url(#abCrown)"/>
+                <circle cx="205" cy="104" r="46" fill="url(#abCrown)"/>
+                <circle cx="120" cy="178" r="44" fill="url(#abCrown)"/>
+                <circle cx="288" cy="176" r="50" fill="url(#abCrown)"/>
+                <circle cx="158" cy="186" r="30" fill="url(#abCrown)"/>
               </g>
 
               <!-- Stamm -->
-              <path d="M164 500 L173 208 L192 208 L201 500 Z" fill="url(#abTrunk)"/>
-              <path d="M188 250 q42 -8 62 -32" stroke="#432f22" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M191 500 L199 215 L212 215 L220 500 Z" fill="url(#abTrunk)"/>
 
-              <!-- Schnittringe (Schritt 4) -->
-              <g class="scene-extra s-cuts" stroke="#f2c230" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round">
-                <line x1="166" y1="300" x2="199" y2="300"/>
-                <line x1="168" y1="368" x2="198" y2="368"/>
-                <line x1="170" y1="436" x2="197" y2="436"/>
+              <!-- Wildwuchs (nur vor der Pflege) -->
+              <g class="scene-extra s-stray">
+                <path d="M212 332 C 270 338, 322 350, 372 372" fill="none" stroke="#402d21" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="372" cy="372" r="22" fill="url(#abCrown)"/>
+                <circle cx="345" cy="360" r="15" fill="url(#abCrown)"/>
+                <path d="M199 280 l-42 -6" stroke="#6c6359" stroke-width="7" stroke-linecap="round"/>
+                <path d="M205 430 q -4 -26 -14 -40" fill="none" stroke="#58804e" stroke-width="4" stroke-linecap="round"/>
+                <path d="M211 452 q 6 -24 18 -34" fill="none" stroke="#58804e" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="246" cy="74" r="18" fill="url(#abCrown)"/>
+                <circle cx="150" cy="96" r="15" fill="url(#abCrown)"/>
               </g>
 
-              <!-- Seil (Schritte 2–4) -->
-              <line class="scene-extra s-rope" x1="200" y1="212" x2="214" y2="470" stroke="#f2c230" stroke-width="2.5"/>
+              <!-- Seil -->
+              <line class="scene-extra s-rope" x1="214" y1="220" x2="222" y2="470" stroke="#f2c230" stroke-width="2.5"/>
 
-              <!-- Kletterer (Schritte 2–4); oben gezeichnet, JS schiebt ihn beim Scrollen hoch -->
+              <!-- Kletterer (oben gezeichnet; JS schiebt ihn beim Scrollen hoch) -->
               <g class="scene-extra s-climber climber">
-                <circle cx="207" cy="210" r="9" fill="#ff5a1f"/>
-                <rect x="200" y="218" width="14" height="26" rx="6" fill="#ff5a1f"/>
-                <line x1="207" y1="244" x2="200" y2="266" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/>
-                <line x1="207" y1="244" x2="215" y2="266" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="216" cy="214" r="9" fill="#ff5a1f"/>
+                <rect x="209" y="222" width="14" height="26" rx="6" fill="#ff5a1f"/>
+                <line x1="216" y1="248" x2="209" y2="270" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="216" y1="248" x2="224" y2="270" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round"/>
+                <line x1="223" y1="233" x2="241" y2="227" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/>
               </g>
 
               <!-- Foto-Nachricht (Schritt 1) -->
               <g class="scene-extra s-photo">
                 <g class="ab-pulse">
-                  <rect x="300" y="70" width="142" height="98" rx="14" fill="#1d1916" stroke="#ff5a1f" stroke-width="2"/>
+                  <rect x="312" y="48" width="138" height="92" rx="14" fill="#1d1916" stroke="#ff5a1f" stroke-width="2"/>
                 </g>
-                <rect x="318" y="90" width="106" height="58" rx="6" fill="#0c0a08" stroke="#6c6359" stroke-width="1.5"/>
-                <circle cx="337" cy="109" r="7" fill="#f2c230"/>
-                <path d="M322 142 L352 116 L374 138 L394 120 L420 142 Z" fill="#52784a"/>
-                <path d="M312 168 l0 22 l20 -14 Z" fill="#1d1916"/>
+                <rect x="329" y="66" width="104" height="56" rx="6" fill="#0c0a08" stroke="#6c6359" stroke-width="1.5"/>
+                <circle cx="347" cy="84" r="7" fill="#f2c230"/>
+                <path d="M333 118 L362 92 L384 114 L404 96 L429 118 Z" fill="#58804e"/>
+                <path d="M324 140 l0 22 l20 -14 Z" fill="#1d1916"/>
               </g>
 
               <!-- Prüf-Stempel / Genehmigung (Schritt 3) -->
               <g class="scene-extra s-stamp">
-                <circle cx="372" cy="300" r="40" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-dasharray="4 5"/>
-                <circle cx="372" cy="300" r="28" fill="#ff5a1f"/>
-                <path d="M360 300 l8 9 l16 -19" stroke="#0c0a08" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="408" cy="250" r="38" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-dasharray="4 5"/>
+                <circle cx="408" cy="250" r="27" fill="#ff5a1f"/>
+                <path d="M396 250 l8 9 l16 -19" stroke="#0c0a08" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
 
-              <!-- Saubere Fläche (Schritt 4) -->
+              <!-- Gepflegt / saubere Fläche (Schritt 4) -->
               <g class="scene-extra s-clean">
-                <circle cx="300" cy="474" r="20" fill="#f2c230"/>
-                <path d="M291 474 l6 7 l13 -15" stroke="#0c0a08" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="292" cy="474" r="19" fill="#f2c230"/>
+                <path d="M283 474 l6 7 l13 -15" stroke="#0c0a08" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
             </svg>
             <span class="absolute left-4 bottom-3 text-[0.6rem] tracking-[0.22em] uppercase text-birke/35 font-extrabold">Schematische Darstellung</span>
           </div>
-        </div>
-
-        <!-- Schritt-Texte -->
-        <div class="order-2">
-          <span class="eyebrow">Vier Etappen</span>
-          <h2 class="mt-4 text-birke text-[2.2rem] lg:text-[2.7rem] leading-[1.04]">Vom Erstkontakt bis zur <span class="em-serif">besenreinen</span> Fläche.</h2>
-          <ol class="mt-8 flex flex-col gap-5">
-            {ETAPPEN.map((e, i) => (
-              <li class={`ab-step flex gap-4 ${i === 0 ? 'is-active' : ''}`}>
-                <span class="ab-num font-display font-extrabold text-[1.9rem] leading-none pt-1 w-[2.4rem] shrink-0">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <span class="text-caption font-extrabold uppercase tracking-[0.18em] text-rope">{e.tag}</span>
-                  <h3 class="mt-0.5 text-[1.2rem] text-birke">{e.t}</h3>
-                  <p class="mt-1.5 text-body-sm text-birke/70 leading-relaxed">{e.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div class="mt-8 h-[3px] w-full bg-birke/15 rounded-full overflow-hidden">
+          <div class="ab-progress hidden lg:block mt-5 h-[3px] w-full max-w-[440px] mx-auto bg-birke/15 rounded-full overflow-hidden">
             <div class="ab-progress-fill h-full bg-messing"></div>
           </div>
-          <a href={waLink()} class="btn-messing mt-8" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_ICON}/></svg> Jetzt WhatsApp-Ersteinschätzung</a>
         </div>
 
+        <!-- Schritte (scrollen vorbei) -->
+        <ol class="order-2 flex flex-col">
+          {ETAPPEN.map((e, i) => (
+            <li class={`ab-step flex gap-4 py-6 lg:min-h-[70vh] lg:py-0 lg:items-center ${i === 0 ? 'is-active' : ''}`}>
+              <span class="ab-num font-display font-extrabold text-[2rem] leading-none pt-1 w-[2.6rem] shrink-0">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <span class="text-caption font-extrabold uppercase tracking-[0.18em] text-rope">{e.tag}</span>
+                <h3 class="mt-0.5 text-[1.3rem] text-birke">{e.t}</h3>
+                <p class="mt-2 text-body-sm text-birke/70 leading-relaxed">{e.d}</p>
+              </div>
+            </li>
+          ))}
+          <li class="pt-4 pb-2">
+            <a href={waLink()} class="btn-messing" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_ICON}/></svg> Jetzt WhatsApp-Ersteinschätzung</a>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -308,60 +330,73 @@ const ETAPPEN = [
   </section>
 
   <script>
-    const sec = document.getElementById('ablauf');
-    if (sec) {
+    function initScrolly(sec) {
       const steps = Array.from(sec.querySelectorAll('.ab-step'));
       const n = steps.length;
+      if (!n) return;
       const fill = sec.querySelector('.ab-progress-fill');
       const climber = sec.querySelector('.climber');
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       const wide = window.matchMedia('(min-width: 1024px)');
-      let active = false, ticking = false;
+      let io = null, active = false, ticking = false;
 
-      function update() {
-        ticking = false;
-        const total = sec.offsetHeight - window.innerHeight;
-        const scrolled = Math.min(Math.max(-sec.getBoundingClientRect().top, 0), Math.max(total, 0));
-        const p = total > 0 ? scrolled / total : 0;
-        const step = Math.min(n - 1, Math.floor(p * n));
+      function setStep(step) {
         sec.dataset.step = String(step);
         steps.forEach((s, i) => s.classList.toggle('is-active', i === step));
-        if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
-        if (climber) {
-          const cp = Math.min(p / 0.8, 1);
-          climber.setAttribute('transform', 'translate(0 ' + ((1 - cp) * 250).toFixed(1) + ')');
-        }
-        sec.classList.toggle('is-pruned', p >= 0.72);
+        sec.classList.toggle('is-pruned', step >= n - 1);
       }
-      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          const total = sec.offsetHeight - window.innerHeight;
+          const scrolled = Math.min(Math.max(-sec.getBoundingClientRect().top, 0), Math.max(total, 0));
+          const p = total > 0 ? scrolled / total : 0;
+          if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
+          if (climber) {
+            const cp = Math.min(p / 0.82, 1);
+            climber.setAttribute('transform', 'translate(0 ' + ((1 - cp) * 250).toFixed(1) + ')');
+          }
+        });
+      }
       function enable() {
         if (active) return;
         active = true;
-        sec.classList.add('is-sticky');
-        sec.style.height = (n * 100) + 'vh';
+        sec.classList.add('is-enhanced');
+        io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              const i = steps.indexOf(en.target);
+              if (i >= 0) setStep(i);
+            }
+          });
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        steps.forEach((s) => io.observe(s));
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
-        update();
+        setStep(0);
+        onScroll();
       }
       function disable() {
         if (!active) return;
         active = false;
-        sec.classList.remove('is-sticky', 'is-pruned');
-        sec.style.height = '';
+        sec.classList.remove('is-enhanced', 'is-pruned');
         sec.dataset.step = '0';
+        if (io) { io.disconnect(); io = null; }
         window.removeEventListener('scroll', onScroll);
         window.removeEventListener('resize', onScroll);
-        steps.forEach((s, i) => s.classList.toggle('is-active', i === 0));
+        steps.forEach((s) => s.classList.remove('is-active'));
         if (climber) climber.removeAttribute('transform');
         if (fill) fill.style.width = '';
       }
       function evaluate() { (wide.matches && !reduce.matches) ? enable() : disable(); }
-
       evaluate();
       wide.addEventListener('change', evaluate);
       reduce.addEventListener('change', evaluate);
     }
+
+    document.querySelectorAll('.ab-section').forEach(initScrolly);
   </script>
 
 </BaseLayout>
